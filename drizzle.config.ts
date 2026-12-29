@@ -1,7 +1,7 @@
-import { config } from 'dotenv'
 import { defineConfig } from 'drizzle-kit'
 
-config({ path: ['.env.local', '.env'] })
+import './scripts/env.mjs'
+
 const databaseUrl = process.env.DATABASE_URL
 
 export default defineConfig({
