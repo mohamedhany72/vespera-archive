@@ -10,5 +10,10 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  user: {
+    // No email service is connected, so a new address counts at once.
+    changeEmail: { enabled: true, updateEmailWithoutVerification: true },
+    deleteUser: { enabled: true },
+  },
   plugins: [tanstackStartCookies()],
 })

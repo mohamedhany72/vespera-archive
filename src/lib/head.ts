@@ -29,3 +29,10 @@ export function pageHead(
 export const publicPage = () => ({
   'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=300',
 })
+
+/** Pages about one person: kept out of search engines and shared caches. */
+export function privateHead(title: string, params: { locale?: string }) {
+  const head = pageHead(title, params)
+  return { meta: [...head.meta, { name: 'robots', content: 'noindex' }] }
+}
+export const privatePage = () => ({ 'Cache-Control': 'private, no-store' })

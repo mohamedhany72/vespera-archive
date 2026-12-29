@@ -51,18 +51,14 @@ const content = {
       en: 'Sign in to see all your orders',
       ar: 'سجّل الدخول لترى كل طلباتك',
     }),
-    accountTitle: t({ en: 'Your orders', ar: 'طلباتك' }),
     signedInAs: insert(
       t({ en: 'Signed in as {{email}}', ar: 'مسجّل الدخول باسم {{email}}' }),
     ),
-    signOut: t({ en: 'Sign out', ar: 'تسجيل الخروج' }),
     noOrders: t({
       en: 'Orders you place while signed in appear here.',
       ar: 'الطلبات التي تؤكدها بعد تسجيل الدخول تظهر هنا.',
     }),
     shopTheCollection: t({ en: 'Shop the collection', ar: 'تسوّق المجموعة' }),
-    signIn: t({ en: 'Sign in', ar: 'تسجيل الدخول' }),
-    signUp: t({ en: 'Create an account', ar: 'إنشاء حساب' }),
     signInText: t({
       en: 'An account keeps every order you place in one list.',
       ar: 'الحساب يجمع كل طلباتك في قائمة واحدة.',

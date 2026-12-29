@@ -13,7 +13,6 @@ import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$local
 import { Route as ApiBagRouteImport } from './routes/api/bag'
 import { Route as ApiWaitlistRouteImport } from './routes/api/waitlist'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
-import { Route as Char123LocaleChar125AccountRouteImport } from './routes/{-$locale}/account'
 import { Route as Char123LocaleChar125CheckoutRouteImport } from './routes/{-$locale}/checkout'
 import { Route as Char123LocaleChar125CollectionRouteImport } from './routes/{-$locale}/collection'
 import { Route as Char123LocaleChar125DeliveryAndReturnsRouteImport } from './routes/{-$locale}/delivery-and-returns'
@@ -23,6 +22,8 @@ import { Route as Char123LocaleChar125SearchRouteImport } from './routes/{-$loca
 import { Route as Char123LocaleChar125SignInRouteImport } from './routes/{-$locale}/sign-in'
 import { Route as Char123LocaleChar125SizeGuideRouteImport } from './routes/{-$locale}/size-guide'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as Char123LocaleChar125AccountIndexRouteImport } from './routes/{-$locale}/account/index'
+import { Route as Char123LocaleChar125AccountDetailsRouteImport } from './routes/{-$locale}/account/details'
 import { Route as Char123LocaleChar125GarmentSlugRouteImport } from './routes/{-$locale}/garment/$slug'
 import { Route as ApiGarmentsSlugStockRouteImport } from './routes/api/garments/$slug/stock'
 
@@ -46,12 +47,6 @@ const Char123LocaleChar125IndexRoute =
   Char123LocaleChar125IndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => Char123LocaleChar125RouteRoute,
-  } as any)
-const Char123LocaleChar125AccountRoute =
-  Char123LocaleChar125AccountRouteImport.update({
-    id: '/account',
-    path: '/account',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125CheckoutRoute =
@@ -107,6 +102,18 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char123LocaleChar125AccountIndexRoute =
+  Char123LocaleChar125AccountIndexRouteImport.update({
+    id: '/account/',
+    path: '/account/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125AccountDetailsRoute =
+  Char123LocaleChar125AccountDetailsRouteImport.update({
+    id: '/account/details',
+    path: '/account/details',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125GarmentSlugRoute =
   Char123LocaleChar125GarmentSlugRouteImport.update({
     id: '/garment/$slug',
@@ -123,7 +130,6 @@ export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/api/bag': typeof ApiBagRoute
   '/api/waitlist': typeof ApiWaitlistRoute
-  '/{-$locale}/account': typeof Char123LocaleChar125AccountRoute
   '/{-$locale}/checkout': typeof Char123LocaleChar125CheckoutRoute
   '/{-$locale}/collection': typeof Char123LocaleChar125CollectionRoute
   '/{-$locale}/delivery-and-returns': typeof Char123LocaleChar125DeliveryAndReturnsRoute
@@ -134,13 +140,14 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/size-guide': typeof Char123LocaleChar125SizeGuideRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/{-$locale}/account/details': typeof Char123LocaleChar125AccountDetailsRoute
   '/{-$locale}/garment/$slug': typeof Char123LocaleChar125GarmentSlugRoute
+  '/{-$locale}/account/': typeof Char123LocaleChar125AccountIndexRoute
   '/api/garments/$slug/stock': typeof ApiGarmentsSlugStockRoute
 }
 export interface FileRoutesByTo {
   '/api/bag': typeof ApiBagRoute
   '/api/waitlist': typeof ApiWaitlistRoute
-  '/{-$locale}/account': typeof Char123LocaleChar125AccountRoute
   '/{-$locale}/checkout': typeof Char123LocaleChar125CheckoutRoute
   '/{-$locale}/collection': typeof Char123LocaleChar125CollectionRoute
   '/{-$locale}/delivery-and-returns': typeof Char123LocaleChar125DeliveryAndReturnsRoute
@@ -151,7 +158,9 @@ export interface FileRoutesByTo {
   '/{-$locale}/size-guide': typeof Char123LocaleChar125SizeGuideRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/{-$locale}/account/details': typeof Char123LocaleChar125AccountDetailsRoute
   '/{-$locale}/garment/$slug': typeof Char123LocaleChar125GarmentSlugRoute
+  '/{-$locale}/account': typeof Char123LocaleChar125AccountIndexRoute
   '/api/garments/$slug/stock': typeof ApiGarmentsSlugStockRoute
 }
 export interface FileRoutesById {
@@ -159,7 +168,6 @@ export interface FileRoutesById {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/api/bag': typeof ApiBagRoute
   '/api/waitlist': typeof ApiWaitlistRoute
-  '/{-$locale}/account': typeof Char123LocaleChar125AccountRoute
   '/{-$locale}/checkout': typeof Char123LocaleChar125CheckoutRoute
   '/{-$locale}/collection': typeof Char123LocaleChar125CollectionRoute
   '/{-$locale}/delivery-and-returns': typeof Char123LocaleChar125DeliveryAndReturnsRoute
@@ -170,7 +178,9 @@ export interface FileRoutesById {
   '/{-$locale}/size-guide': typeof Char123LocaleChar125SizeGuideRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/{-$locale}/account/details': typeof Char123LocaleChar125AccountDetailsRoute
   '/{-$locale}/garment/$slug': typeof Char123LocaleChar125GarmentSlugRoute
+  '/{-$locale}/account/': typeof Char123LocaleChar125AccountIndexRoute
   '/api/garments/$slug/stock': typeof ApiGarmentsSlugStockRoute
 }
 export interface FileRouteTypes {
@@ -179,7 +189,6 @@ export interface FileRouteTypes {
     | '/{-$locale}'
     | '/api/bag'
     | '/api/waitlist'
-    | '/{-$locale}/account'
     | '/{-$locale}/checkout'
     | '/{-$locale}/collection'
     | '/{-$locale}/delivery-and-returns'
@@ -190,13 +199,14 @@ export interface FileRouteTypes {
     | '/{-$locale}/size-guide'
     | '/{-$locale}/'
     | '/api/auth/$'
+    | '/{-$locale}/account/details'
     | '/{-$locale}/garment/$slug'
+    | '/{-$locale}/account/'
     | '/api/garments/$slug/stock'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/api/bag'
     | '/api/waitlist'
-    | '/{-$locale}/account'
     | '/{-$locale}/checkout'
     | '/{-$locale}/collection'
     | '/{-$locale}/delivery-and-returns'
@@ -207,14 +217,15 @@ export interface FileRouteTypes {
     | '/{-$locale}/size-guide'
     | '/{-$locale}'
     | '/api/auth/$'
+    | '/{-$locale}/account/details'
     | '/{-$locale}/garment/$slug'
+    | '/{-$locale}/account'
     | '/api/garments/$slug/stock'
   id:
     | '__root__'
     | '/{-$locale}'
     | '/api/bag'
     | '/api/waitlist'
-    | '/{-$locale}/account'
     | '/{-$locale}/checkout'
     | '/{-$locale}/collection'
     | '/{-$locale}/delivery-and-returns'
@@ -225,7 +236,9 @@ export interface FileRouteTypes {
     | '/{-$locale}/size-guide'
     | '/{-$locale}/'
     | '/api/auth/$'
+    | '/{-$locale}/account/details'
     | '/{-$locale}/garment/$slug'
+    | '/{-$locale}/account/'
     | '/api/garments/$slug/stock'
   fileRoutesById: FileRoutesById
 }
@@ -265,13 +278,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/{-$locale}/'
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
-      parentRoute: typeof Char123LocaleChar125RouteRoute
-    }
-    '/{-$locale}/account': {
-      id: '/{-$locale}/account'
-      path: '/account'
-      fullPath: '/{-$locale}/account'
-      preLoaderRoute: typeof Char123LocaleChar125AccountRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/checkout': {
@@ -337,6 +343,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/{-$locale}/account/': {
+      id: '/{-$locale}/account/'
+      path: '/account'
+      fullPath: '/{-$locale}/account/'
+      preLoaderRoute: typeof Char123LocaleChar125AccountIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/account/details': {
+      id: '/{-$locale}/account/details'
+      path: '/account/details'
+      fullPath: '/{-$locale}/account/details'
+      preLoaderRoute: typeof Char123LocaleChar125AccountDetailsRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/garment/$slug': {
       id: '/{-$locale}/garment/$slug'
       path: '/garment/$slug'
@@ -355,7 +375,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface Char123LocaleChar125RouteRouteChildren {
-  Char123LocaleChar125AccountRoute: typeof Char123LocaleChar125AccountRoute
   Char123LocaleChar125CheckoutRoute: typeof Char123LocaleChar125CheckoutRoute
   Char123LocaleChar125CollectionRoute: typeof Char123LocaleChar125CollectionRoute
   Char123LocaleChar125DeliveryAndReturnsRoute: typeof Char123LocaleChar125DeliveryAndReturnsRoute
@@ -365,12 +384,13 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125SignInRoute: typeof Char123LocaleChar125SignInRoute
   Char123LocaleChar125SizeGuideRoute: typeof Char123LocaleChar125SizeGuideRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
+  Char123LocaleChar125AccountDetailsRoute: typeof Char123LocaleChar125AccountDetailsRoute
   Char123LocaleChar125GarmentSlugRoute: typeof Char123LocaleChar125GarmentSlugRoute
+  Char123LocaleChar125AccountIndexRoute: typeof Char123LocaleChar125AccountIndexRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
-    Char123LocaleChar125AccountRoute: Char123LocaleChar125AccountRoute,
     Char123LocaleChar125CheckoutRoute: Char123LocaleChar125CheckoutRoute,
     Char123LocaleChar125CollectionRoute: Char123LocaleChar125CollectionRoute,
     Char123LocaleChar125DeliveryAndReturnsRoute:
@@ -381,7 +401,11 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125SignInRoute: Char123LocaleChar125SignInRoute,
     Char123LocaleChar125SizeGuideRoute: Char123LocaleChar125SizeGuideRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
+    Char123LocaleChar125AccountDetailsRoute:
+      Char123LocaleChar125AccountDetailsRoute,
     Char123LocaleChar125GarmentSlugRoute: Char123LocaleChar125GarmentSlugRoute,
+    Char123LocaleChar125AccountIndexRoute:
+      Char123LocaleChar125AccountIndexRoute,
   }
 
 const Char123LocaleChar125RouteRouteWithChildren =

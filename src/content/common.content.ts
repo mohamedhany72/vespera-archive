@@ -22,6 +22,21 @@ const content = {
     home: t({ en: 'Vespera Archive, home', ar: 'Vespera Archive، الرئيسية' }),
     help: t({ en: 'Help', ar: 'المساعدة' }),
     shop: t({ en: 'Shop', ar: 'تسوّق' }),
+    account: {
+      title: t({ en: 'Account', ar: 'الحساب' }),
+      pages: t({ en: 'Account pages', ar: 'صفحات الحساب' }),
+      signIn: t({ en: 'Sign in', ar: 'تسجيل الدخول' }),
+      create: t({ en: 'Create an account', ar: 'إنشاء حساب' }),
+      orders: t({ en: 'Your orders', ar: 'طلباتك' }),
+      details: t({ en: 'Account details', ar: 'بيانات الحساب' }),
+      signOut: t({ en: 'Sign out', ar: 'تسجيل الخروج' }),
+      signedInAs: insert(
+        t({
+          en: 'Account, signed in as {{name}}',
+          ar: 'الحساب، مسجّل الدخول باسم {{name}}',
+        }),
+      ),
+    },
     findAnOrder: t({ en: 'Find an order', ar: 'تتبّع طلبك' }),
     deliveryAndReturns: t({
       en: 'Delivery and returns',

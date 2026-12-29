@@ -9,6 +9,7 @@ import type { ReactNode } from 'react'
 import { IntlayerProvider } from 'react-intlayer'
 
 import { Overlays } from '#/components/layout/overlays'
+import { useSessionSync } from '#/hooks/use-session-sync'
 import { dirOf, toLocale } from '#/lib/locale'
 import { themeScript } from '#/lib/theme'
 import { useSmoothScroll } from '#/motion/smooth-scroll'
@@ -61,6 +62,7 @@ export const Route = createRootRoute({
 
 function Root() {
   useSmoothScroll()
+  useSessionSync()
   return (
     <>
       <Outlet />

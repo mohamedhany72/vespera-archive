@@ -1,45 +1,71 @@
 import { useForm } from '@tanstack/react-form'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useRouter,
+} from '@tanstack/react-router'
 import { getIntlayer } from 'intlayer'
 import { useState } from 'react'
 import { useIntlayer } from 'react-intlayer'
 
 import { Page } from '#/components/layout/page'
-import { Button } from '#/components/ui/button'
+import { Button, buttonVariants } from '#/components/ui/button'
 import { TextField } from '#/components/ui/form-field'
 import { authClient } from '#/lib/auth-client'
-import { pageHead } from '#/lib/head'
+import { getAccount } from '#/lib/functions/account'
+import { pageHead, privatePage } from '#/lib/head'
 import { toLocale } from '#/lib/locale'
-import { signInSchema, signUpSchema } from '#/lib/validators/account'
+import { refreshSession } from '#/lib/session'
+import {
+  signInSchema,
+  signInSearchSchema,
+  signUpSchema,
+} from '#/lib/validators/account'
 
 export const Route = createFileRoute('/{-$locale}/sign-in')({
+  validateSearch: signInSearchSchema,
+  beforeLoad: async ({ params }) => {
+    if (await getAccount())
+      throw redirect({ to: '/{-$locale}/account', params })
+  },
   head: ({ params }) =>
-    pageHead(getIntlayer('order', toLocale(params.locale)).signIn, params),
+    pageHead(
+      getIntlayer('common', toLocale(params.locale)).account.signIn,
+      params,
+    ),
+  headers: privatePage,
+  preload: false,
   component: SignIn,
 })
 
 function SignIn() {
-  const [creating, setCreating] = useState(false)
+  const creating = Route.useSearch().create ?? false
   const text = useIntlayer('order')
+  const { account } = useIntlayer('common')
   return (
     <Page>
       <div className="shell pt-10 pb-section lg:pt-24">
         <div className="max-w-120">
           <h1 className="font-display text-display-md">
-            {creating ? text.signUp : text.signIn}
+            {creating ? account.create : account.signIn}
           </h1>
           <p className="pt-4 pb-8 text-body text-muted-foreground">
             {text.signInText}
           </p>
           <AccountForm key={String(creating)} creating={creating} />
-          <Button
-            variant="link"
-            size="target"
-            className="font-normal underline"
-            onClick={() => setCreating(!creating)}
+          <Link
+            to="/{-$locale}/sign-in"
+            search={creating ? {} : { create: true }}
+            replace
+            className={buttonVariants({
+              variant: 'link',
+              size: 'target',
+              className: 'font-normal underline',
+            })}
           >
             {creating ? text.toSignIn : text.toSignUp}
-          </Button>
+          </Link>
         </div>
       </div>
     </Page>
@@ -48,7 +74,7 @@ function SignIn() {
 
 function AccountForm({ creating }: { creating: boolean }) {
   const text = useIntlayer('order')
-  const { errors } = useIntlayer('common')
+  const { errors, account } = useIntlayer('common')
   const router = useRouter()
   const [problem, setProblem] = useState<'credentials' | 'server' | null>(null)
   const schema = creating ? signUpSchema : signInSchema
@@ -70,6 +96,7 @@ function AccountForm({ creating }: { creating: boolean }) {
         )
         return
       }
+      await refreshSession()
       await router.navigate({ to: '/{-$locale}/account' })
     },
   })
@@ -119,7 +146,7 @@ function AccountForm({ creating }: { creating: boolean }) {
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(submitting) => (
           <Button type="submit" className="w-full" disabled={submitting}>
-            {creating ? text.signUp : text.signIn}
+            {creating ? account.create : account.signIn}
           </Button>
         )}
       </form.Subscribe>

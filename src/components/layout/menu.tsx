@@ -4,9 +4,11 @@ import { ChevronRight, Search, X } from 'lucide-react'
 import { useIntlayer } from 'react-intlayer'
 
 import { useSiteLocale } from '#/hooks/use-locale'
+import { useSignOut } from '#/hooks/use-sign-out'
 import { CATEGORIES } from '#/lib/commerce'
 import { dirOf } from '#/lib/locale'
 import { closeOverlay } from '#/lib/overlays'
+import { useSession } from '#/lib/session'
 import { toggleTheme } from '#/lib/theme'
 import { usePausedScroll } from '#/motion/smooth-scroll'
 
@@ -15,6 +17,8 @@ import { BagButton, LanguageLink, ThemeIcon, Wordmark } from './header'
 export default function MenuDialog({ open }: { open: boolean }) {
   const text = useIntlayer('common')
   const dir = dirOf(useSiteLocale())
+  const user = useSession()
+  const signOut = useSignOut()
   usePausedScroll(open)
   const help = 'flex h-12 items-center text-body'
   return (
@@ -64,7 +68,48 @@ export default function MenuDialog({ open }: { open: boolean }) {
                 />
               </Link>
             ))}
-            <div className="py-6">
+            <div className="border-b py-3">
+              {user ? (
+                <>
+                  <p className="truncate pt-3 pb-1 text-label text-muted-foreground">
+                    <bdi>{user.email}</bdi>
+                  </p>
+                  <Link
+                    to="/{-$locale}/account"
+                    onClick={closeOverlay}
+                    className={help}
+                  >
+                    {text.account.orders}
+                  </Link>
+                  <Link
+                    to="/{-$locale}/account/details"
+                    onClick={closeOverlay}
+                    className={help}
+                  >
+                    {text.account.details}
+                  </Link>
+                  <button
+                    type="button"
+                    className={help}
+                    onClick={() => {
+                      closeOverlay()
+                      void signOut()
+                    }}
+                  >
+                    {text.account.signOut}
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/{-$locale}/sign-in"
+                  onClick={closeOverlay}
+                  className={help}
+                >
+                  {text.account.signIn}
+                </Link>
+              )}
+            </div>
+            <div className="py-3">
               <Link
                 to="/{-$locale}/find-order"
                 onClick={closeOverlay}
